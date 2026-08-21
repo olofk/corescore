@@ -108,7 +108,7 @@ int main(int argc, char **argv, char **env)
   signal(SIGINT, INThandler);
 
   top->i_clk = 1;
-  bool q = top->o_uart_tx;
+  vluint64_t half_periods = 0;
 
   while (!(done || Verilated::gotFinish())) {
     top->i_rst = main_time < 100;
@@ -123,7 +123,10 @@ int main(int argc, char **argv, char **env)
     }
 
     top->i_clk = !top->i_clk;
-    main_time+=31.25;
+    // 31.25ns per half period (16 MHz). Increment in integer steps of
+    // 31,31,31,32 so main_time doesn't drift from the exact clock rate.
+    half_periods++;
+    main_time = half_periods*125/4;
 
   }
   if (tfp)
