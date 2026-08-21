@@ -17,7 +17,7 @@ module emitter_uart
 
    localparam START_VALUE = clk_freq_hz/baud_rate;
 
-   localparam WIDTH = $clog2(START_VALUE);
+   localparam WIDTH = $clog2(START_VALUE+1);
 
    reg [WIDTH:0] cnt;
 
