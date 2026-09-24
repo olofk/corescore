@@ -144,6 +144,11 @@ filesets:
       - rtl/ep2c5t144_devboard_clock_gen.v : {file_type : verilogSource}
       - rtl/corescore_ep2c5t144_devboard.v : {file_type : verilogSource}
 
+  forgix:
+    files:
+      - rtl/corescore_forgix.v : {file_type: verilogSource}
+      - data/forgix.isf: {file_type : ISF}
+
   fpc_iii:
     files:
       - data/fpc_iii.lpf: { file_type: LPF }
@@ -610,6 +615,17 @@ targets:
         family : Cyclone II
         device : EP2C5T144C6
     toplevel : corescore_ep2c5t144_devboard
+
+  forgix:
+    description: Forgix board (Efinix Trion T8F49 + RP2354)
+    filesets: [base, emitter_uart, forgix]
+    flow: efinity
+    flow_options:
+      family: Trion
+      part: T8F49
+      timing: C2
+    generate: [corescorecore : {count: 17}]
+    toplevel : corescore_forgix
 
   fpc_iii:
     default_tool: trellis
